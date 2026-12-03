@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manipulation du DOM en JavaScript</title>
+	<style>
+		body {
+			max-width: 760px;
+			margin: 2rem auto;
+			padding: 0 1rem;
+			font-family: Arial, sans-serif;
+			line-height: 1.5;
+		}
+
+		section {
+			margin: 1.5rem 0;
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+		}
+
+		button {
+			margin: 0.25rem;
+			padding: 0.5rem 0.75rem;
+			cursor: pointer;
+		}
+
+		.carte {
+			display: inline-block;
+			margin: 0.25rem;
+			padding: 0.5rem;
+			background-color: #eee;
+			border-radius: 4px;
+		}
+
+		.est-actif {
+			color: white;
+			background-color: #176b3a;
+		}
+	</style>
+	<script src="index.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>Manipulation du DOM en JavaScript</h1>
+		<p>Utilisez les boutons pour voir comment JavaScript peut lire et modifier une page HTML.</p>
+
+		<section>
+			<h2>1. Sélection d'éléments</h2>
+			<p class="carte carte-selection">Carte 1</p>
+			<p class="carte carte-selection">Carte 2</p>
+			<p class="carte carte-selection">Carte 3</p>
+			<button id="bouton-selection" type="button">Sélectionner les cartes</button>
+			<p id="resultat-selection" aria-live="polite">Aucune sélection pour le moment.</p>
+		</section>
+
+		<section>
+			<h2>2. Modification du contenu</h2>
+			<p id="texte-a-modifier">Ce texte va changer quand vous cliquez sur le bouton.</p>
+			<button id="bouton-contenu" type="button">Modifier le contenu</button>
+		</section>
+
+		<section>
+			<h2>3. Changement de style</h2>
+			<p id="texte-a-styliser">Le style de ce texte peut être modifié en JavaScript.</p>
+			<button id="bouton-style" type="button">Changer le style</button>
+		</section>
+
+		<section>
+			<h2>4. Création d'éléments</h2>
+			<ul id="liste-courses">
+				<li>Pain</li>
+			</ul>
+			<button id="bouton-creation" type="button">Ajouter un élément</button>
+		</section>
+
+		<section>
+			<h2>5. Manipulation des classes</h2>
+			<p id="texte-avec-classe" class="carte">Cette carte peut recevoir ou perdre une classe CSS.</p>
+			<button id="bouton-classe" type="button">Activer / désactiver la classe</button>
+		</section>
+	</main>
+</body>
+</html>

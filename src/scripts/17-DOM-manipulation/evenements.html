@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Événements DOM en JavaScript</title>
+	<style>
+		body {
+			max-width: 760px;
+			margin: 2rem auto;
+			padding: 0 1rem;
+			font-family: Arial, sans-serif;
+			line-height: 1.5;
+		}
+
+		section {
+			margin: 1.5rem 0;
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+		}
+
+		label {
+			display: block;
+			margin-top: 0.75rem;
+		}
+
+		input {
+			display: block;
+			box-sizing: border-box;
+			width: 100%;
+			max-width: 420px;
+			padding: 0.5rem;
+		}
+
+		button {
+			margin: 0.5rem 0.25rem 0.5rem 0;
+			padding: 0.5rem 0.75rem;
+			cursor: pointer;
+		}
+
+		button:disabled {
+			cursor: not-allowed;
+		}
+	</style>
+	<script src="2-evenementsDOM.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>Événements DOM en JavaScript</h1>
+		<p>Un événement permet de réagir aux actions de l'utilisateur et aux changements de la page.</p>
+
+		<section>
+			<h2>1. Formulaire et événement submit</h2>
+			<p>Les champs sont obligatoires et le mot de passe doit contenir au moins 8 caractères.</p>
+			<form id="formulaire-inscription" novalidate>
+				<label for="nom">Nom</label>
+				<input id="nom" name="nom" autocomplete="name" required>
+
+				<label for="email">Adresse e-mail</label>
+				<input id="email" name="email" type="email" autocomplete="email" required>
+
+				<label for="mot-de-passe">Mot de passe</label>
+				<input
+					id="mot-de-passe"
+					name="motDePasse"
+					type="password"
+					autocomplete="new-password"
+					minlength="8"
+					required
+				>
+
+				<button type="submit">Valider l'inscription</button>
+			</form>
+			<p id="statut-formulaire" aria-live="polite">Remplissez le formulaire pour commencer.</p>
+		</section>
+
+		<section>
+			<h2>2. Événement click et objet événement</h2>
+			<p>Le gestionnaire utilise <code>event.currentTarget</code> pour modifier le bouton cliqué.</p>
+			<button id="bouton-mot-de-passe" type="button" aria-pressed="false">
+				Afficher le mot de passe
+			</button>
+		</section>
+
+		<section>
+			<h2>3. Événement clavier</h2>
+			<p>Appuyez sur une touche : sa valeur sera affichée. Échap efface le champ Nom lorsqu'il est actif.</p>
+			<p id="statut-clavier" aria-live="polite">En attente d'une touche.</p>
+		</section>
+
+		<section>
+			<h2>4. Événement window</h2>
+			<p id="taille-fenetre" aria-live="polite"></p>
+		</section>
+
+		<section>
+			<h2>5. Ajouter et supprimer un écouteur</h2>
+			<p>Activez l'écouteur avant de cliquer sur le bouton compteur.</p>
+			<button id="activer-ecouteur" type="button">Ajouter l'écouteur</button>
+			<button id="desactiver-ecouteur" type="button" disabled>Supprimer l'écouteur</button>
+			<button id="bouton-compteur" type="button" disabled>Cliquer pour compter</button>
+			<p id="statut-compteur" aria-live="polite">L'écouteur n'est pas actif.</p>
+		</section>
+	</main>
+</body>
+</html>

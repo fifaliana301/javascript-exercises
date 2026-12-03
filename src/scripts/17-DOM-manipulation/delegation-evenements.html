@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Délégation et propagation d'événements</title>
+	<style>
+		body {
+			max-width: 760px;
+			margin: 2rem auto;
+			padding: 0 1rem;
+			font-family: Arial, sans-serif;
+			line-height: 1.5;
+		}
+
+		section {
+			margin: 1.5rem 0;
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+		}
+
+		input[type="text"] {
+			box-sizing: border-box;
+			width: 100%;
+			max-width: 420px;
+			padding: 0.5rem;
+		}
+
+		button {
+			margin: 0.25rem;
+			padding: 0.5rem 0.75rem;
+			cursor: pointer;
+		}
+
+		#conteneur-parent {
+			padding: 1rem;
+			border: 2px solid #176b3a;
+			border-radius: 8px;
+		}
+
+		.task-item {
+			margin: 0.5rem 0;
+		}
+
+		.est-terminee .task-label {
+			color: #555;
+			text-decoration: line-through;
+		}
+	</style>
+	<script src="3-delegationEvenements.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>Délégation et propagation d'événements JavaScript</h1>
+		<p>Observez comment un clic remonte dans le DOM et comment un seul écouteur peut gérer toute une liste.</p>
+
+		<section>
+			<h2>1. Propagation et arrêt de la propagation</h2>
+			<p>Cliquez sur le bouton imbriqué. Son gestionnaire s'exécute avant celui du parent (propagation).</p>
+			<div id="conteneur-parent">
+				<label>
+					<input id="arreter-propagation" type="checkbox">
+					Arrêter la propagation avec <code>stopPropagation()</code>
+				</label>
+				<button id="bouton-enfant" type="button">
+					Cliquer sur <span>l'enfant</span>
+				</button>
+			</div>
+			<p id="statut-enfant" aria-live="polite">Aucun clic sur le bouton enfant.</p>
+			<p id="statut-parent" aria-live="polite">Le parent n'a pas encore reçu de clic.</p>
+		</section>
+
+		<section>
+			<h2>2. Liste de tâches et délégation d'événements</h2>
+			<p>
+				L'écouteur est placé sur la liste. Il utilise <code>matches()</code> et
+				<code>closest()</code> pour retrouver le bouton associé au clic,
+				même si vous cliquez sur son texte.
+			</p>
+			<form id="formulaire-tache">
+				<label for="nouvelle-tache">Nouvelle tâche</label>
+				<input id="nouvelle-tache" name="tache" type="text" required>
+				<button type="submit">Ajouter</button>
+			</form>
+			<p id="statut-delegation" aria-live="polite">Ajoutez une tâche ou cliquez sur une action.</p>
+			<ul id="liste-taches" aria-label="Liste des tâches">
+				<li class="task-item">
+					<span class="task-label">Apprendre la propagation</span>
+					<button type="button" data-action="toggle" aria-pressed="false">
+						<span>Marquer comme faite</span>
+					</button>
+					<button type="button" data-action="delete">Supprimer</button>
+				</li>
+			</ul>
+		</section>
+	</main>
+</body>
+</html>

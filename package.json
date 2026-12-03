@@ -1,0 +1,14 @@
+{
+  "name": "learn-scratch-js",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A starter project for learning JavaScript",
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "node --watch src/main.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
